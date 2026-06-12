@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACB – Associação Cuidar Bem</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde-escuro: #27500A;
+    --verde-medio: #3B6D11;
+    --verde-vivo: #639922;
+    --verde-claro: #97C459;
+    --verde-palido: #C0DD97;
+    --verde-fundo: #EAF3DE;
+    --branco: #ffffff;
+    --cinza-claro: #f7f9f4;
+    --cinza-texto: #4a4a4a;
+    --texto-escuro: #1a2e0a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--cinza-texto);
+    background: var(--branco);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid #d4e8b8;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 40px; height: 40px;
+    background: var(--verde-vivo);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .nav-logo-icon svg { width: 22px; height: 22px; fill: white; }
+
+  .nav-logo-text {
+    display: flex; flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .nav-logo-acb {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--verde-escuro);
+  }
+
+  .nav-logo-sub {
+    font-size: 10px;
+    color: var(--verde-medio);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--verde-escuro);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--verde-vivo); }
+
+  .nav-cta {
+    background: var(--verde-vivo);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--verde-escuro) !important; color: white !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--verde-fundo);
+  }
+
+  .hero-bg-leaf {
+    position: absolute;
+    right: -60px; bottom: -80px;
+    width: 520px; height: 520px;
+    opacity: 0.12;
+  }
+
+  .hero-bg-leaf2 {
+    position: absolute;
+    left: -40px; top: 80px;
+    width: 300px; height: 300px;
+    opacity: 0.08;
+    transform: rotate(40deg);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+    padding-top: 68px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid var(--verde-palido);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--verde-medio);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .hero-badge-dot {
+    width: 8px; height: 8px;
+    background: var(--verde-claro);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700;
+    color: var(--verde-escuro);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--verde-vivo);
+    position: relative;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: #4a5e32;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--verde-vivo);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+
+  .btn-primary:hover {
+    background: var(--verde-escuro);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    color: var(--verde-escuro);
+    padding: 14px 24px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1.5px solid var(--verde-palido);
+    background: white;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--verde-vivo);
+    background: var(--verde-fundo);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid #c0dd97;
+  }
+
+  .stat-item { display: flex; flex-direction: column; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--verde-vivo);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--verde-medio);
+    font-weight: 500;
+    margin-top: 4px;
+    letter-spacing: 0.03em;
+  }
+
+  /* SOBRE */
+  .section-sobre {
+    padding: 7rem 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    background: white;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .sobre-image-wrapper {
+    position: relative;
+  }
+
+  .sobre-image-card {
+    background: var(--verde-fundo);
+    border-radius: 24px;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 380px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sobre-ilustracao {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .sobre-tag {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    background: var(--verde-vivo);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--verde-vivo);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: var(--texto-escuro);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em {
+    font-style: normal;
+    color: var(--verde-vivo);
+  }
+
+  .sobre-texto p {
+    font-size: 1rem;
+    color: #4a5e32;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .sobre-valores {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 1.5rem;
+  }
+
+  .valor-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.92rem;
+    color: var(--cinza-texto);
+  }
+
+  .valor-icon {
+    width: 28px; height: 28px;
+    background: var(--verde-fundo);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .valor-icon svg { width: 14px; height: 14px; fill: var(--verde-vivo); }
+
+  /* PILATES */
+  .section-pilates {
+    background: var(--cinza-claro);
+    padding: 7rem 5%;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+  }
+
+  .pilates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .pilates-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid #e0eecb;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .pilates-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(63, 110, 17, 0.10);
+  }
+
+  .card-icon {
+    width: 52px; height: 52px;
+    background: var(--verde-fundo);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .card-icon svg { width: 26px; height: 26px; }
+
+  .pilates-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--texto-escuro);
+    margin-bottom: 0.6rem;
+  }
+
+  .pilates-card p {
+    font-size: 0.9rem;
+    color: #5a6e44;
+    line-height: 1.7;
+  }
+
+  .card-destaque {
+    background: var(--verde-vivo);
+    border-color: var(--verde-vivo);
+  }
+
+  .card-destaque h3 { color: white; }
+  .card-destaque p { color: #d4f0a2; }
+
+  .card-destaque .card-icon {
+    background: rgba(255,255,255,0.2);
+  }
+
+  .card-destaque .card-icon svg { fill: white; }
+
+  /* HORÁRIOS */
+  .section-horarios {
+    padding: 7rem 5%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .dia-card {
+    background: var(--verde-fundo);
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border: 1.5px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .dia-card:hover {
+    border-color: var(--verde-claro);
+    background: white;
+  }
+
+  .dia-card.ativo {
+    background: var(--verde-vivo);
+  }
+
+  .dia-card.ativo .dia-nome { color: white; }
+  .dia-card.ativo .dia-horario { color: #d4f0a2; }
+  .dia-card.ativo .dia-tipo { color: #c8e890; }
+
+  .dia-nome {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--verde-escuro);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .dia-horario {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--verde-vivo);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .dia-tipo {
+    font-size: 11px;
+    color: var(--verde-medio);
+    font-weight: 500;
+  }
+
+  .dia-fechado .dia-horario {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: #9bab82;
+  }
+
+  .horarios-nota {
+    margin-top: 2rem;
+    padding: 1.2rem 1.8rem;
+    background: var(--verde-fundo);
+    border-left: 4px solid var(--verde-vivo);
+    border-radius: 0 12px 12px 0;
+    font-size: 0.9rem;
+    color: var(--verde-medio);
+    max-width: 600px;
+  }
+
+  /* COMO PARTICIPAR */
+  .section-como {
+    padding: 7rem 5%;
+    background: var(--verde-escuro);
+    color: white;
+  }
+
+  .section-como .eyebrow { color: var(--verde-palido); }
+  .section-como .section-title { color: white; }
+  .section-como .section-title em { color: var(--verde-claro); }
+
+  .como-header {
+    text-align: center;
+    max-width: 580px;
+    margin: 0 auto 4rem;
+  }
+
+  .como-header p {
+    color: #a8c87e;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-top: 1rem;
+  }
+
+  .como-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .step-card {
+    position: relative;
+    padding: 2rem;
+  }
+
+  .step-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.07);
+    line-height: 1;
+    position: absolute;
+    top: 0; right: 1rem;
+  }
+
+  .step-icon {
+    width: 48px; height: 48px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .step-icon svg { width: 24px; height: 24px; fill: var(--verde-claro); }
+
+  .step-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.6rem;
+  }
+
+  .step-card p {
+    font-size: 0.88rem;
+    color: #8db867;
+    line-height: 1.7;
+  }
+
+  /* TESTEMUNHOS */
+  .section-testimonios {
+    padding: 7rem 5%;
+    background: var(--cinza-claro);
+  }
+
+  .testimonios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 3rem auto 0;
+  }
+
+  .testimonio-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid #e0eecb;
+    position: relative;
+  }
+
+  .aspas {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--verde-palido);
+    line-height: 0.5;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .testimonio-texto {
+    font-size: 0.95rem;
+    color: var(--cinza-texto);
+    line-height: 1.8;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonio-autor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .autor-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .avatar-a { background: #C0DD97; color: var(--verde-escuro); }
+  .avatar-b { background: #9FE1CB; color: #085041; }
+  .avatar-c { background: #fac9e0; color: #72243e; }
+
+  .autor-info p:first-child {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto-escuro);
+  }
+
+  .autor-info p:last-child {
+    font-size: 12px;
+    color: var(--verde-medio);
+  }
+
+  /* CONTATO */
+  .section-contato {
+    padding: 7rem 5%;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .contato-info .section-title { text-align: left; }
+
+  .contato-info > p {
+    font-size: 0.95rem;
+    color: #5a6e44;
+    line-height: 1.8;
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .contato-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 1.2rem;
+    font-size: 0.9rem;
+    color: var(--cinza-texto);
+  }
+
+  .contato-item-icon {
+    width: 36px; height: 36px;
+    background: var(--verde-fundo);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contato-item-icon svg { width: 18px; height: 18px; fill: var(--verde-vivo); }
+
+  .contato-item strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--verde-medio);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+  }
+
+  /* FORM */
+  .contato-form {
+    background: var(--cinza-claro);
+    border-radius: 24px;
+    padding: 2.5rem;
+    border: 1px solid #ddeec8;
+  }
+
+  .contato-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--texto-escuro);
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--verde-medio);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #d4e8b8;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--texto-escuro);
+    background: white;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--verde-vivo);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .btn-form {
+    width: 100%;
+    background: var(--verde-vivo);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 50px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-form:hover { background: var(--verde-escuro); }
+
+  /* FOOTER */
+  footer {
+    background: var(--texto-escuro);
+    color: #8db867;
+    padding: 3rem 5%;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sub {
+    font-size: 12px;
+    color: #5a8040;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: #7aaa57;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--verde-claro); }
+
+  .footer-divider {
+    border: none;
+    border-top: 1px solid #1e3d0d;
+    margin: 1.5rem auto;
+    max-width: 400px;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: #4a6630;
+  }
+
+  /* FLOATING WHATSAPP */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 999;
+    width: 56px; height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+
+  .whatsapp-float:hover { transform: scale(1.1); }
+  .whatsapp-float svg { width: 30px; height: 30px; fill: white; }
+
+  /* MENU HAMBURGUER */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    background: none;
+    border: none;
+    z-index: 200;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--verde-escuro);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .nav-hamburger.aberto span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .nav-hamburger.aberto span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.aberto span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  .nav-mobile {
+    display: none;
+    position: fixed;
+    top: 68px; left: 0; right: 0;
+    background: white;
+    border-bottom: 1px solid #d4e8b8;
+    padding: 1.5rem 5%;
+    flex-direction: column;
+    gap: 1rem;
+    z-index: 99;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+  .nav-mobile.aberto { display: flex; }
+  .nav-mobile a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--verde-escuro);
+    text-decoration: none;
+    padding: 10px 0;
+    border-bottom: 1px solid #eaf3de;
+  }
+  .nav-mobile a:last-child { border-bottom: none; }
+  .nav-mobile .nav-cta {
+    background: var(--verde-vivo);
+    color: white !important;
+    padding: 12px 20px;
+    border-radius: 50px;
+    text-align: center;
+    border-bottom: none;
+    margin-top: 0.5rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .section-sobre {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding: 4rem 5%;
+    }
+    .sobre-image-wrapper { order: -1; }
+    .sobre-image-card { min-height: 280px; }
+    .pilates-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .como-steps { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+
+    .hero {
+      padding: 5rem 5% 4rem;
+      min-height: auto;
+    }
+    .hero-content { padding-top: 20px; }
+    .hero h1 { font-size: 2rem; }
+    .hero-desc { font-size: 0.95rem; }
+    .hero-bg-leaf { width: 260px; height: 260px; right: -40px; bottom: -40px; }
+    .hero-bg-leaf2 { display: none; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+
+    .section-sobre {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 3rem 5%;
+    }
+    .sobre-image-card { min-height: 220px; padding: 1.5rem; }
+
+    .section-pilates { padding: 3.5rem 5%; }
+    .pilates-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .pilates-card { padding: 1.2rem; }
+    .pilates-card h3 { font-size: 0.95rem; }
+
+    .section-horarios { padding: 3.5rem 5%; }
+
+    .section-como { padding: 3.5rem 5%; }
+    .como-steps { grid-template-columns: 1fr; gap: 1rem; }
+    .step-card { padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .step-card:last-child { border-bottom: none; }
+
+    .section-testimonios { padding: 3.5rem 5%; }
+    .testimonios-grid { grid-template-columns: 1fr; }
+
+    .section-contato { padding: 3.5rem 5%; }
+
+    .section-title { font-size: 1.6rem; }
+    .section-header { margin-bottom: 2rem; }
+
+    .horarios-nota { font-size: 0.82rem; padding: 1rem 1.2rem; }
+    .footer-copy { font-size: 11px; }
+  }
+
+  @media (max-width: 480px) {
+    .pilates-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.75rem; }
+    .hero-stats .stat-item:nth-child(n+3) { display: none; }
+    .horarios-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 0.6rem; }
+    .dia-card { padding: 1rem 0.5rem; }
+    .dia-nome { font-size: 11px; }
+    .dia-horario { font-size: 1rem; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.6s ease forwards;
+    opacity: 0;
+  }
+  .hero-badge { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero-desc { animation-delay: 0.3s; }
+  .hero-actions { animation-delay: 0.4s; }
+  .hero-stats { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon" style="background: var(--verde-vivo); width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+        <!-- Escudo exterior branco -->
+        <path d="M50 6 L16 22 L10 52 C10 74 28 90 50 97 C72 90 90 74 90 52 L84 22 Z" fill="white"/>
+        <!-- Escudo interior verde -->
+        <path d="M50 14 L23 27 L18 52 C18 70 33 84 50 90 C67 84 82 70 82 52 L77 27 Z" fill="var(--verde-vivo)"/>
+        <!-- Coração branco -->
+        <path d="M50 80 C50 80 24 63 22 45 C20 33 29 25 38 25 C43 25 47 28 50 34 C53 28 57 25 62 25 C71 25 80 33 78 45 C76 63 50 80 50 80Z" fill="white"/>
+        <!-- Texto ACB em verde sobre coração -->
+        <text x="50" y="58" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="19" fill="var(--verde-vivo)" letter-spacing="0">ACB</text>
+      </svg>
+    </div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-acb">ACB</span>
+      <span class="nav-logo-sub">Associação Cuidar Bem</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#pilates">Pilates</a></li>
+    <li><a href="#horarios">Horários</a></li>
+    <li><a href="#testimonios">Depoimentos</a></li>
+    <li><a href="tel:+553125674343" class="nav-cta">Inscreva-se</a></li>
+  </ul>
+
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile" id="navMobile">
+  <a href="#sobre" onclick="fecharMenu()">Sobre</a>
+  <a href="#pilates" onclick="fecharMenu()">Pilates</a>
+  <a href="#horarios" onclick="fecharMenu()">Horários</a>
+  <a href="#testimonios" onclick="fecharMenu()">Depoimentos</a>
+  <a href="tel:+553125674343" class="nav-cta">📞 Inscreva-se</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <svg class="hero-bg-leaf" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path fill="#3B6D11" d="M100,0 C155.2,0 200,44.8 200,100 C200,155.2 155.2,200 100,200 C100,200 0,160 0,100 C0,44.8 44.8,0 100,0 Z"/></svg>
+  <svg class="hero-bg-leaf2" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path fill="#639922" d="M100,0 C155.2,0 200,44.8 200,100 C200,155.2 155.2,200 100,200 C100,200 0,160 0,100 C0,44.8 44.8,0 100,0 Z"/></svg>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Vagas abertas · Totalmente gratuito
+    </div>
+    <h1>Saúde e <em>bem-estar</em><br>para toda a comunidade</h1>
+    <p class="hero-desc">A ACB — Associação Cuidar Bem oferece aulas de Pilates gratuitas para todos. Um projeto de fé e amor ao próximo, nascido dentro de nossa igreja para transformar vidas com movimento, saúde e comunidade.</p>
+    <div class="hero-actions">
+      <a href="tel:+553125674343" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        Quero participar
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">+200</span>
+        <span class="stat-label">Pessoas atendidas</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">100%</span>
+        <span class="stat-label">Gratuito</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">5 anos</span>
+        <span class="stat-label">De projeto</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="section-sobre">
+    <div class="sobre-image-wrapper">
+      <div class="sobre-image-card">
+        <svg class="sobre-ilustracao" viewBox="0 0 280 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- pessoa em pilates -->
+          <ellipse cx="140" cy="230" rx="90" ry="10" fill="#C0DD97" opacity="0.4"/>
+          <!-- mat -->
+          <rect x="60" y="200" width="160" height="22" rx="8" fill="#97C459" opacity="0.3"/>
+          <!-- corpo -->
+          <ellipse cx="140" cy="175" rx="18" ry="22" fill="#639922"/>
+          <!-- cabeça -->
+          <circle cx="140" cy="140" r="20" fill="#3B6D11"/>
+          <!-- pernas esticadas -->
+          <path d="M122 193 L80 180 L75 170" stroke="#639922" stroke-width="12" stroke-linecap="round"/>
+          <path d="M158 193 L200 180 L205 170" stroke="#639922" stroke-width="12" stroke-linecap="round"/>
+          <!-- braços levantados -->
+          <path d="M125 168 L100 145 L90 135" stroke="#27500A" stroke-width="10" stroke-linecap="round"/>
+          <path d="M155 168 L180 145 L190 135" stroke="#27500A" stroke-width="10" stroke-linecap="round"/>
+          <!-- folhas decorativas -->
+          <path d="M30 60 C40 30, 70 20, 60 60 Z" fill="#97C459" opacity="0.7"/>
+          <path d="M40 60 C55 35, 80 45, 65 70 Z" fill="#C0DD97" opacity="0.6"/>
+          <path d="M240 80 C260 50, 280 70, 255 90 Z" fill="#97C459" opacity="0.5"/>
+          <path d="M235 90 C265 75, 275 100, 248 105 Z" fill="#C0DD97" opacity="0.5"/>
+          <!-- estrelinhas -->
+          <circle cx="70" cy="100" r="4" fill="#639922" opacity="0.5"/>
+          <circle cx="200" cy="50" r="3" fill="#97C459" opacity="0.6"/>
+          <circle cx="220" cy="130" r="5" fill="#C0DD97" opacity="0.4"/>
+        </svg>
+        <div class="sobre-tag">✦ Com amor ao próximo</div>
+      </div>
+    </div>
+    <div class="sobre-texto">
+      <p class="eyebrow">Quem somos</p>
+      <h2 class="section-title">Uma <em>missão</em> que nasce da fé e do cuidado</h2>
+      <p>A Associação Cuidar Bem nasceu dentro da <strong>Igreja Católica Curato Divino Espírito Santo</strong>, no Conjunto Sandoval de Azevedo, Bairro Industrial, com um propósito claro: levar saúde e dignidade para as famílias da nossa comunidade, sem nenhum custo.</p>
+      <p>Acreditamos que cuidar do corpo é também uma forma de cuidar do espírito. Por isso, oferecemos aulas de Pilates gratuitas ministradas por profissionais voluntários comprometidos com o bem-estar de cada participante.</p>
+      <div class="sobre-valores">
+        <div class="valor-item">
+          <div class="valor-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
+          <span>Atendemos pessoas de todas as idades, sem distinção</span>
+        </div>
+        <div class="valor-item">
+          <div class="valor-icon"><svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402C1 3.518 3.62 2 6 2c1.997 0 3.7 1.36 4.7 2.702C11.3 3.36 13.003 2 15 2c2.38 0 5 1.518 5 5.191 0 4.105-5.37 8.863-11 14.402z"/></svg></div>
+          <span>Guiados pela fé, servimos com amor incondicional</span>
+        </div>
+        <div class="valor-item">
+          <div class="valor-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+          <span>Construindo comunidade e laços de amizade verdadeira</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILATES -->
+<section class="section-pilates" id="pilates">
+  <div class="section-header">
+    <p class="eyebrow">O programa</p>
+    <h2 class="section-title">Por que <em>Pilates?</em></h2>
+    <p style="font-size:0.95rem; color:#5a6e44; margin-top:1rem; line-height:1.8;">Uma prática transformadora que une corpo, mente e espírito — perfeita para todas as idades e condições físicas.</p>
+  </div>
+  <div class="pilates-grid">
+    <div class="pilates-card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="#639922"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+      </div>
+      <h3>Melhora da postura</h3>
+      <p>Fortalece a musculatura central e corrige desequilíbrios posturais do cotidiano, aliviando dores nas costas e pescoço.</p>
+    </div>
+    <div class="pilates-card card-destaque">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <h3>100% gratuito</h3>
+      <p>Sem taxas, sem mensalidades. Nosso programa é totalmente gratuito para toda a comunidade, financiado com amor e voluntariado.</p>
+    </div>
+    <div class="pilates-card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="#639922"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+      </div>
+      <h3>Redução do estresse</h3>
+      <p>As técnicas de respiração e concentração do Pilates promovem relaxamento profundo e equilíbrio emocional.</p>
+    </div>
+    <div class="pilates-card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="#639922"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+      </div>
+      <h3>Para todas as idades</h3>
+      <p>Turmas especiais para idosos, adultos e jovens. Cada grupo com exercícios adaptados à sua fase de vida.</p>
+    </div>
+    <div class="pilates-card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="#639922"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+      </div>
+      <h3>Profissionais qualificados</h3>
+      <p>Nossas instrutoras são fisioterapeutas e profissionais de educação física certificadas, que doam seu tempo com dedicação.</p>
+    </div>
+    <div class="pilates-card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="#639922"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      </div>
+      <h3>Comunidade e amizade</h3>
+      <p>Mais do que exercício, é um espaço de acolhimento, troca e crescimento humano entre os participantes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HORÁRIOS -->
+<section class="section-horarios" id="horarios">
+  <div class="section-header" style="max-width:600px; text-align:center; margin:0 auto 1rem;">
+    <p class="eyebrow">Agenda semanal</p>
+    <h2 class="section-title">Horários das <em>aulas</em></h2>
+  </div>
+  <div class="horarios-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); max-width: 900px; margin: 0 auto;">
+    <div class="dia-card dia-fechado">
+      <div class="dia-nome">Segunda</div>
+      <div class="dia-horario">—</div>
+      <div class="dia-tipo">Sem aula</div>
+    </div>
+    <div class="dia-card ativo">
+      <div class="dia-nome">Terça</div>
+      <div class="dia-horario">09h00<br>10h00</div>
+      <div class="dia-tipo">2 turmas disponíveis</div>
+    </div>
+    <div class="dia-card dia-fechado">
+      <div class="dia-nome">Quarta</div>
+      <div class="dia-horario">—</div>
+      <div class="dia-tipo">Sem aula</div>
+    </div>
+    <div class="dia-card ativo">
+      <div class="dia-nome">Quinta</div>
+      <div class="dia-horario">09h00<br>10h00</div>
+      <div class="dia-tipo">2 turmas disponíveis</div>
+    </div>
+    <div class="dia-card dia-fechado">
+      <div class="dia-nome">Sexta</div>
+      <div class="dia-horario">—</div>
+      <div class="dia-tipo">Sem aula</div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 1rem; flex-wrap: wrap; max-width: 900px; margin: 1.5rem auto 0;">
+    <div style="flex: 1; min-width: 200px; background: white; border: 1px solid #e0eecb; border-radius: 16px; padding: 1.2rem 1.5rem; display: flex; align-items: center; gap: 14px;">
+      <div style="width: 44px; height: 44px; background: var(--verde-fundo); border-radius: 12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+        <span style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--verde-vivo);">1ª</span>
+      </div>
+      <div>
+        <div style="font-size:13px; font-weight:600; color:var(--verde-escuro);">Turma 1</div>
+        <div style="font-size:14px; color:var(--verde-medio);">09h00 às 10h00</div>
+      </div>
+    </div>
+    <div style="flex: 1; min-width: 200px; background: white; border: 1px solid #e0eecb; border-radius: 16px; padding: 1.2rem 1.5rem; display: flex; align-items: center; gap: 14px;">
+      <div style="width: 44px; height: 44px; background: var(--verde-fundo); border-radius: 12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+        <span style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--verde-vivo);">2ª</span>
+      </div>
+      <div>
+        <div style="font-size:13px; font-weight:600; color:var(--verde-escuro);">Turma 2</div>
+        <div style="font-size:14px; color:var(--verde-medio);">10h00 às 11h00</div>
+      </div>
+    </div>
+  </div>
+  <div class="horarios-nota">
+    📌 As turmas têm vagas limitadas. Recomendamos inscrição antecipada para garantir seu lugar. Cada turma tem no máximo 12 participantes para um atendimento de qualidade.
+  </div>
+</section>
+
+<!-- COMO PARTICIPAR -->
+<section class="section-como" id="inscricao">
+  <div class="como-header">
+    <p class="eyebrow">Participação</p>
+    <h2 class="section-title">Como <em>se inscrever</em></h2>
+    <p>O processo é simples e rápido. Em poucos passos você já estará fazendo parte da nossa família ACB.</p>
+  </div>
+  <div class="como-steps">
+    <div class="step-card">
+      <div class="step-number">01</div>
+      <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+      <h3>Entre em contato</h3>
+      <p>Ligue para nós pelo telefone <a href="tel:+553125674343" style="color:#8db867; font-weight:600;">(31) 2567-4343</a> e nossa equipe irá te atender e orientar sobre as vagas disponíveis.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">02</div>
+      <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div>
+      <h3>Escolha seu horário</h3>
+      <p>Nossa equipe verificará a disponibilidade nas turmas e indicará o melhor horário para o seu perfil.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">03</div>
+      <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+      <h3>Venha até nós</h3>
+      <p>Na primeira aula, chegue 15 minutos antes. Traga roupas confortáveis e vontade de cuidar de você.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">04</div>
+      <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
+      <h3>Comece a transformação</h3>
+      <p>Faça parte da nossa comunidade e descubra como o Pilates pode transformar sua saúde e sua vida.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTEMUNHOS -->
+<section class="section-testimonios" id="testimonios">
+  <div class="section-header">
+    <p class="eyebrow">Depoimentos</p>
+    <h2 class="section-title">O que dizem nossos <em>participantes</em></h2>
+  </div>
+  <div class="testimonios-grid">
+    <div class="testimonio-card">
+      <span class="aspas">"</span>
+      <p class="testimonio-texto">As aulas mudaram completamente minha qualidade de vida. Tinha muita dor nas costas e hoje me sinto outra pessoa. Que benção ter esse projeto gratuito na nossa comunidade!</p>
+      <div class="testimonio-autor">
+        <div class="autor-avatar avatar-a">MA</div>
+        <div class="autor-info">
+          <p>Maria Aparecida</p>
+          <p>Participa há 2 anos</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonio-card">
+      <span class="aspas">"</span>
+      <p class="testimonio-texto">Nunca imaginei que ia conseguir praticar pilates. Sempre achei que era caro demais. A ACB abriu essa porta pra mim e hoje não consigo imaginar minha semana sem as aulas.</p>
+      <div class="testimonio-autor">
+        <div class="autor-avatar avatar-b">JS</div>
+        <div class="autor-info">
+          <p>João da Silva</p>
+          <p>Participa há 1 ano</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonio-card">
+      <span class="aspas">"</span>
+      <p class="testimonio-texto">Além de melhorar minha saúde, fiz amizades incríveis. O grupo é acolhedor, as instrutoras são maravilhosas. Sinto que faço parte de uma família aqui na ACB.</p>
+      <div class="testimonio-autor">
+        <div class="autor-avatar avatar-c">RL</div>
+        <div class="autor-info">
+          <p>Regina Lima</p>
+          <p>Participa há 3 anos</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-contato">
+    <div class="contato-info">
+      <p class="eyebrow">Fale conosco</p>
+      <h2 class="section-title">Venha fazer <em>parte</em> da nossa família</h2>
+      <p>Estamos aqui para responder suas dúvidas e ajudar você a dar o primeiro passo. Entre em contato e reserve sua vaga — é gratuito!</p>
+      <div class="contato-item">
+        <div class="contato-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <div>
+          <strong>Endereço</strong>
+          Rua Alfa, 93 – Igreja Católica Curato Divino Espírito Santo<br>
+          Conjunto Sandoval de Azevedo – Jardim Industrial<br>
+          Contagem – MG
+        </div>
+      </div>
+      <div class="contato-item">
+        <div class="contato-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </div>
+        <div>
+          <strong>Telefone</strong>
+          <a href="tel:+553125674343" style="color:inherit; text-decoration:none;">(31) 2567-4343</a>
+        </div>
+      </div>
+      <div class="contato-item">
+        <div class="contato-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        </div>
+        <div>
+          <strong>Funcionamento</strong>
+          Terça e Quinta<br>
+          09h00 às 10h00 &nbsp;|&nbsp; 10h00 às 11h00
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APOIADORES -->
+<section style="padding: 5rem 5%; background: var(--verde-fundo); text-align: center;">
+  <p style="font-size:12px; font-weight:600; color:var(--verde-vivo); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.8rem;">Apoiadores do projeto</p>
+  <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.6rem,2.5vw,2.2rem); font-weight:700; color:var(--texto-escuro); margin-bottom:0.6rem;">Quem torna isso <em style="font-style:normal; color:var(--verde-vivo);">possível</em></h2>
+  <p style="font-size:0.92rem; color:#5a6e44; max-width:480px; margin:0 auto 3rem; line-height:1.8;">Agradecemos de coração às pessoas que acreditam neste projeto e apoiam nossa missão de levar saúde à comunidade.</p>
+
+  <div style="display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap; max-width:700px; margin:0 auto;">
+
+    <div style="background:white; border:1px solid #d4e8b8; border-radius:20px; padding:2rem 2.5rem; flex:1; min-width:240px; max-width:300px; transition: transform 0.2s;">
+      <div style="width:64px; height:64px; background:var(--verde-fundo); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.2rem;">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#639922"><path d="M12 2C8.13 2 5 5.13 5 9c0 1.89.64 3.63 1.72 5l-3.5 3.5 1.41 1.41L8.14 15.9C9.5 16.6 10.7 17 12 17c3.87 0 7-3.13 7-7S15.87 2 12 2zm0 12c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm-2-4h4v2h-4zm0-4h4v2h-4z"/><path d="M10.5 7h3v1.5h-3zm0 3h3v1.5h-3z" style="display:none"/></svg>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#639922"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.33C18 2.54 15.6 1 13.5 1c-1.3 0-2.4.5-3.2 1.3L9 3.6l-1.3-1.3C6.9 1.5 5.8 1 4.5 1 2.4 1 0 2.54 0 4.67c0 .45.11.89.18 1.33H0v2h24V6h-4zm-6.5-3c1.1 0 2.5.88 2.5 1.67 0 .45-.18.88-.5 1.33H11.2c-.42-.57-.7-1.15-.7-1.67C10.5 3.67 12.08 3 13.5 3zM4.5 3C5.92 3 7.5 3.67 7.5 4.67c0 .52-.28 1.1-.7 1.67H4.32C4 5.88 3.5 5.45 3.5 5c0-.79 1.4-1.67 2.5-1.67H4.5zM2 10h20v11a1 1 0 01-1 1H3a1 1 0 01-1-1V10zm8 9h4v-2h-4v2zm0-4h4v-2h-4v2z"/></svg>
+      </div>
+      <div style="font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; color:var(--texto-escuro); margin-bottom:4px;">Dr. Ricardo Faria</div>
+      <div style="font-size:12px; font-weight:600; color:var(--verde-vivo); letter-spacing:0.05em; text-transform:uppercase;">Apoiador</div>
+    </div>
+
+    <div style="background:white; border:1px solid #d4e8b8; border-radius:20px; padding:2rem 2.5rem; flex:1; min-width:240px; max-width:300px;">
+      <div style="width:64px; height:64px; background:var(--verde-fundo); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.2rem;">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#639922"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+      </div>
+      <div style="font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; color:var(--texto-escuro); margin-bottom:4px;">Ver. Vinícius Faria</div>
+      <div style="font-size:12px; font-weight:600; color:var(--verde-vivo); letter-spacing:0.05em; text-transform:uppercase;">Vereador · Apoiador</div>
+    </div>
+
+  </div>
+
+  <p style="margin-top:2.5rem; font-size:0.88rem; color:#7a9a5a; font-style:italic;">
+    "Juntos, transformamos vidas e construímos uma comunidade mais saudável e unida."
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ACB</div>
+  <div class="footer-sub">Associação Cuidar Bem</div>
+  <ul class="footer-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#pilates">Pilates</a></li>
+    <li><a href="#horarios">Horários</a></li>
+    <li><a href="#testimonios">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <hr class="footer-divider">
+  <p class="footer-copy">© 2025 ACB – Associação Cuidar Bem · Igreja Católica Curato Divino Espírito Santo · Rua Alfa, 93 – Jardim Industrial, Contagem – MG</p>
+</footer>
+
+
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navMobile = document.getElementById('navMobile');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('aberto');
+    navMobile.classList.toggle('aberto');
+  });
+  function fecharMenu() {
+    hamburger.classList.remove('aberto');
+    navMobile.classList.remove('aberto');
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', fecharMenu);
+  });
+</script>
+</body>
+</html>
